@@ -1,6 +1,7 @@
 
 "importaciones "
 from contextlib import asynccontextmanager
+import importlib.util
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
@@ -9,7 +10,17 @@ from PIL import Image, UnidentifiedImageError
 from . import config
 from .embeddings import Embedder
 from .search import Buscador
-from openclip.codigos.backend import OpenClipBackend
+
+
+def cargar_backend_openclip():
+    """Carga el backend desde img-busqueda, cuyo guion impide importarlo normal."""
+    ruta_backend = config.OPENCLIP_ROOT / "backend.py"
+    spec = importlib.util.spec_from_file_location("openclip_backend", ruta_backend)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"No se pudo cargar el backend OpenCLIP: {ruta_backend}")
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo.OpenClipBackend
 
 "guarda los objetos de la api"
 state = {}
@@ -21,7 +32,7 @@ async def lifespan(app: FastAPI):
     # El modelo y el índice se cargan UNA sola vez al iniciar
     state["embedder"] = Embedder()
     state["buscador"] = Buscador()
-    state["openclip"] = OpenClipBackend()
+    state["openclip"] = cargar_backend_openclip()()
     yield
     state.clear() #vacia el estado de la aplicacion
 

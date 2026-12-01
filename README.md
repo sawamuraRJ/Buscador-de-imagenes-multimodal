@@ -25,7 +25,7 @@ La aplicación permite elegir entre **Gemma** y **OpenCLIP**, dos modelos multim
 Los archivos y datos de cada modelo se mantienen separados:
 
 - **Gemma:** `gemma/codigos`, `gemma/scripts` y `gemma/data`, donde se guardan las imágenes, las miniaturas y el índice.
-- **OpenCLIP:** `openclip/codigos` y `openclip/img-busqueda`, donde se guardan las imágenes, los embeddings, el índice y el manifiesto.
+- **OpenCLIP:** backend en `openclip/img-busqueda/backend.py` y datos en `openclip/img-busqueda` (imágenes, embeddings, índice y manifiesto).
 
 Las miniaturas de OpenCLIP se crean automáticamente al mostrar los resultados. También puedes generarlas en lote:
 
