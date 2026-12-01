@@ -1,7 +1,7 @@
 
 # Buscador multimodal de imágenes
 
-Explora imágenes usando inteligencia artificial. Escribe lo que quieres encontrar o sube una imagen como referencia: el sistema analizará el contenido y mostrará las coincidencias más similares de la colección.
+Explorador de  imágenes . Escribe lo que quieres encontrar o sube una imagen como referencia: el sistema analizará el contenido y mostrará las coincidencias más similares de la colección.
 
 La aplicación permite elegir entre **Gemma** y **OpenCLIP**, dos modelos multimodales que convierten textos e imágenes en vectores para compararlos. La búsqueda se realiza con índices **FAISS HNSW**, que ayudan a encontrar resultados similares de forma eficiente.
 
