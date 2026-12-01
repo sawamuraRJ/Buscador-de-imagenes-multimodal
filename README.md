@@ -1,21 +1,42 @@
+Sí, podrías dejarlo así, con los comandos separados y una nota sobre los datos:
+
+```markdown
 # Buscador multimodal de imágenes
 
-La aplicación web permite elegir entre **Gemma** y **OpenCLIP** y buscar tanto por texto como por imagen. Los modelos, índices y datasets se mantienen independientes:
+Aplicación web que permite buscar imágenes por descripción o subiendo una imagen de referencia. Puedes elegir entre **Gemma** y **OpenCLIP** para encontrar imágenes visualmente o semánticamente similares.
 
-- Gemma: `gemma/codigos`, `gemma/scripts` y `gemma/data` (`images`, `thumbs` e `index`).
-- OpenCLIP: `openclip/img-busqueda/dataset`, `embeddings` y `dataset_procesado`.
+## Organización del proyecto
 
-OpenCLIP usa el índice HNSW y el manifiesto ya preparados en `openclip/img-busqueda`. Las miniaturas para la página se crean al mostrar resultados; para prepararlas en lote:
+Los archivos de cada modelo se mantienen separados:
 
-```powershell
+- **Gemma:** código en `gemma/codigos`, scripts en `gemma/scripts` y datos en `gemma/data` (`images`, `thumbs` e `index`).
+- **OpenCLIP:** código en `openclip/codigos` y archivos del conjunto de imágenes en `openclip/img-busqueda` (`dataset`, `embeddings` y `dataset_procesado`).
+
+La API usa **FastAPI** y los índices vectoriales **FAISS HNSW** para buscar coincidencias. Las miniaturas de OpenCLIP se generan al mostrar los resultados. También puedes prepararlas en lote:
+
+```bash
 python openclip/img-busqueda/src/generar_thumbnails.py
 ```
 
-Instala las dependencias del proyecto y ejecuta la misma API y página para ambos modelos:
+## Instalación y ejecución
 
-```powershell
+Instala las dependencias:
+
+```bash
 pip install -r requirements.txt
+```
+
+Inicia la aplicación:
+
+```bash
 uvicorn gemma.codigos.api:app --reload
 ```
 
-Abre `http://127.0.0.1:8000`. En el primer inicio, OpenCLIP descarga sus pesos `ViT-B-32` si todavía no están en la caché local.
+Abre [http://127.0.0.1:8000](http://127.0.0.1:8000) en el navegador.
+
+## Datos y modelos
+
+Para que las búsquedas funcionen, el proyecto necesita tener disponibles las imágenes, los índices FAISS y los archivos de rutas de cada modelo. Estos datos pueden ocupar bastante espacio y no necesariamente están incluidos en GitHub.
+
+La primera vez que se ejecuta, OpenCLIP descarga sus pesos `ViT-B-32` si todavía no están en la caché local.
+```
