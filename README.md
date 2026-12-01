@@ -1,5 +1,3 @@
-Sí, podrías dejarlo así, con los comandos separados y una nota sobre los datos:
-
 ```markdown
 # Buscador multimodal de imágenes
 
