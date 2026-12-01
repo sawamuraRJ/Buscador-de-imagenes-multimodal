@@ -1,4 +1,4 @@
-```markdown
+
 # Buscador multimodal de imágenes
 
 Explora imágenes usando inteligencia artificial. Escribe lo que quieres encontrar o sube una imagen como referencia: el sistema analizará el contenido y mostrará las coincidencias más similares de la colección.
