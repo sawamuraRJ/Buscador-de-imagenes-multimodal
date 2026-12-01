@@ -1,11 +1,8 @@
 """Búsqueda por similitud sobre el índice FAISS."""
 import json
-
 import numpy as np
-
 from . import config
 from . import hnsw, rutas
-
 
 class Buscador:
     """Busca imágenes similares usando el índice vectorial FAISS."""
@@ -48,7 +45,6 @@ class Buscador:
                 .as_posix()
             )
             resultados.append({
-                # Se conservan estas claves porque son el contrato que usa el frontend.
                 "image": f"/images/{ruta_relativa}",
                 "thumb": f"/thumbs/{ruta_miniatura}",
                 "score": round(float(similitud), 4),
