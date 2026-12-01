@@ -1,9 +1,4 @@
-"""Genera embeddings por lotes, miniaturas e índice FAISS HNSW con rutas SQLite.
-
-Uso:
-    python -m gemma.codigos.build_index          # construye el índice desde cero
-    python -m gemma.codigos.build_index --add    # agrega solo imágenes nuevas (incremental)
-"""
+"""Genera embeddings por lotes, miniaturas e índice FAISS HNSW con rutas SQLite"""
 import argparse
 import json
 import os
