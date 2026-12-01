@@ -13,7 +13,6 @@ from .search import Buscador
 
 
 def cargar_backend_openclip():
-    """Carga el backend desde img-busqueda, cuyo guion impide importarlo normal."""
     ruta_backend = config.OPENCLIP_ROOT / "backend.py"
     spec = importlib.util.spec_from_file_location("openclip_backend", ruta_backend)
     if spec is None or spec.loader is None:
@@ -22,13 +21,11 @@ def cargar_backend_openclip():
     spec.loader.exec_module(modulo)
     return modulo.OpenClipBackend
 
-"guarda los objetos de la api"
 state = {}
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Carga el modelo y el índice al iniciar la API, y libera el estado al cerrarla."""
     # El modelo y el índice se cargan UNA sola vez al iniciar
     state["embedder"] = Embedder()
     state["buscador"] = Buscador()
@@ -36,7 +33,7 @@ async def lifespan(app: FastAPI):
     yield
     state.clear() #vacia el estado de la aplicacion
 
-#crea la aplicacion
+
 app = FastAPI(title="Buscador de imágenes multimodal", lifespan=lifespan)
 
 """Devuelve el estado de la API y cuántas imágenes contiene el índice."""
@@ -49,8 +46,6 @@ def health():
         "imagenes_openclip": state["openclip"].index.ntotal,
         "indice": "HNSW",
     }
-
-  #"""Convierte una consulta de texto en vector y devuelve imágenes similares."""
 @app.get("/search/text")
 def search_text(q: str, k: int = config.TOP_K, model: str = "gemma"):
 
