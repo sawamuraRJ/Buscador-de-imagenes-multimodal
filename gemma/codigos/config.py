@@ -10,7 +10,7 @@ HNSW_INDEX_PATH = INDEX_DIR / "hnsw.index"
 PATHS_DB_PATH = INDEX_DIR / "paths.sqlite3"
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
-# OpenCLIP conserva sus artefactos y dataset dentro de su propio proyecto.
+# OpenCLIP artefactos y dataset
 OPENCLIP_ROOT = PROJECT_ROOT / "openclip" / "img-busqueda"
 OPENCLIP_INDEX_PATH = OPENCLIP_ROOT / "embeddings" / "indice_hnsw.faiss"
 OPENCLIP_MANIFEST_PATH = OPENCLIP_ROOT / "dataset_procesado" / "manifest.jsonl"
