@@ -1,4 +1,4 @@
-"""Modelo y búsqueda OpenCLIP usando los artefactos de su dataset independiente."""
+
 import json
 from pathlib import Path
 
