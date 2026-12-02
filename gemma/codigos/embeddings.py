@@ -8,11 +8,11 @@ from sentence_transformers import SentenceTransformer
 
 from . import config
 
- """Carga EmbeddingGemma 2 y ofrece métodos para vectorizar textos e imágenes."""
+ 
 class Embedder:
    
     def __init__(self):
-        """Selecciona CPU o GPU y carga el modelo con los codificadores necesarios."""
+       
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         dtype = (
             torch.bfloat16
@@ -25,7 +25,7 @@ class Embedder:
             model_kwargs={"torch_dtype": dtype},
             config_kwargs={"audio_config": None},
         )
-    """Convierte un lote de imágenes en vectores float32 normalizados."""
+   
     def embed_image_batch(self, images: list[Image.Image]) -> np.ndarray:
         inputs = [{"image": image.convert("RGB")} for image in images]
         return self.model.encode(
@@ -36,7 +36,7 @@ class Embedder:
             show_progress_bar=False,
         ).astype("float32")
 
-     """Convierte una sola imagen en un vector de características."""
+    
     def embed_image(self, img: Image.Image) -> np.ndarray:
        
         return self.embed_image_batch([img])
