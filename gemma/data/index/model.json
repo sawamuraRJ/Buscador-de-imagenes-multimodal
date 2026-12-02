@@ -1,0 +1,6 @@
+{
+  "model": "google/embeddinggemma-2",
+  "index": "HNSW",
+  "hnsw_m": 32,
+  "hnsw_ef_construction": 200
+}
