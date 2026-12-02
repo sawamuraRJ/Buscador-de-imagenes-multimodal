@@ -5,10 +5,9 @@ from . import config
 from . import hnsw, rutas
 
 class Buscador:
-    """Busca imágenes similares usando el índice vectorial FAISS."""
-
+   
     def __init__(self):
-        """Comprueba el modelo y carga el índice FAISS junto con las rutas."""
+       
         if not config.HNSW_INDEX_PATH.exists():
             raise FileNotFoundError("No existe el índice HNSW. ")
         if not config.MODEL_INFO_PATH.exists():
@@ -28,7 +27,7 @@ class Buscador:
             raise ValueError("La base de rutas no coincide con HNSW. Ejecuta la migración del índice.")
 
     def buscar(self, vector_consulta: np.ndarray, cantidad: int = config.TOP_K):
-        """Encuentra los vectores más cercanos y arma los datos para la interfaz."""
+        
         cantidad = max(1, min(cantidad, self.indice.ntotal))
         similitudes, posiciones = self.indice.search(vector_consulta, cantidad)
         ids = [int(posicion) for posicion in posiciones[0] if posicion >= 0]
