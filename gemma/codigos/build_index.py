@@ -14,7 +14,7 @@ from . import hnsw, rutas
 
 
 def iter_images():
-    """Recorre imágenes en orden estable sin guardar todas sus rutas en una lista."""
+   
     for carpeta, subcarpetas, archivos in os.walk(config.IMAGES_DIR):
         subcarpetas.sort()
         for nombre in sorted(archivos):
@@ -24,7 +24,6 @@ def iter_images():
 
 
 def load_image(rel):
-    """Abre una imagen RGB y crea su miniatura; devuelve None si está dañada."""
     try:
         img = Image.open(config.IMAGES_DIR / rel).convert("RGB")
         thumb_path = (config.THUMBS_DIR / rel).with_suffix(".jpg")
@@ -40,7 +39,6 @@ def load_image(rel):
 
 
 def main():
-    """Genera embeddings e inserta cada lote en HNSW; --add procesa nuevas imágenes."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--add", action="store_true", help="agregar solo imágenes nuevas")
     args = ap.parse_args()
